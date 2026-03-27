@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zephyr OS</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+/* Header */
+header {
+    background: #020617;
+    padding: 15px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Tabs */
+.navbar {
+    display: flex;
+    background: #1e293b;
+}
+
+.navbar button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: #1e293b;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.navbar button:hover {
+    background: #334155;
+}
+
+.navbar button.active {
+    background: #475569;
+}
+
+/* Pages */
+.tab-content {
+    display: none;
+    padding: 20px;
+    height: calc(100vh - 120px);
+    overflow-y: auto;
+}
+
+.active-tab {
+    display: block;
+}
+
+/* Iframe */
+.iframe-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+iframe {
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* Help text */
+pre {
+    white-space: pre-wrap;
+    line-height: 1.5;
+    font-family: monospace;
+}
+
+/* Download button */
+.download-btn {
+    padding: 12px 20px;
+    font-size: 16px;
+    background: #22c55e;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+}
+
+.download-btn:hover {
+    background: #16a34a;
+}
+</style>
+</head>
+
+<body>
+
+<header>Zephyr OS</header>
+
+<div class="navbar">
+    <button class="tab-btn active" onclick="openTab('home', this)">Home</button>
+    <button class="tab-btn" onclick="openTab('help', this)">Help</button>
+    <button class="tab-btn" onclick="openTab('download', this)">Download</button>
+</div>
+
+<!-- HOME -->
+<div id="home" class="tab-content active-tab">
+    <div class="iframe-container">
+        <iframe 
+            src="https://scratch.mit.edu/projects/1296125002/embed" 
+            width="485" height="402" 
+            frameborder="0" 
+            allowfullscreen>
+        </iframe>
+    </div>
+</div>
+
+<!-- HELP -->
+<div id="help" class="tab-content">
+<pre>
+# Zephyr OS - Help Guide
+
+Welcome to Zephyr!
+A simple, app-based operating system.
+
+---
+
+## HOW TO USE
+
+• The taskbar is at the bottom of the screen
+• All apps are located on the taskbar
+• Click apps to control them
+
+---
+
+## APPS
+
+• Click an app to OPEN it
+• Click the same app again to CLOSE it
+
+This is called "toggle behavior"
+
+Example:
+
+• help → opens this menu
+• click help again → closes it
+
+---
+
+## TASKBAR
+
+• Located at the bottom
+• Holds all available apps
+• Main way to use the system
+
+---
+
+## INTERFACE
+
+• No terminal needed
+• Everything is controlled by clicking
+• Designed to be simple and fast
+
+---
+
+## TIPS
+
+• If something stays open, click it again
+• Only one app may be open at a time (if designed that way)
+• Try clicking different apps to explore
+
+---
+
+## ABOUT
+
+Zephyr is a custom OS concept built in Scratch,
+inspired by real operating systems but simplified.
+
+---
+
+Thank you for using Zephyr.
+Click. Open. Close. Simple.
+</pre>
+</div>
+
+<!-- DOWNLOAD -->
+<div id="download" class="tab-content">
+    <h2>Download Zephyr OS</h2>
+
+    <p>Download the latest version:</p>
+
+    <a href="Zephyr 1.1.sb3" download>
+        <button class="download-btn">Download Zephyr 1.1</button>
+    </a>
+
+    <p style="margin-top:20px;">
+        After downloading, open the file in Scratch to run Zephyr OS.
+    </p>
+</div>
+
+<script>
+function openTab(tabId, element) {
+    // hide all tabs
+    document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active-tab');
+    });
+
+    // remove active button
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    // show selected tab
+    document.getElementById(tabId).classList.add('active-tab');
+
+    // highlight button
+    element.classList.add('active');
+}
+</script>
+
+</body>
+</html>
